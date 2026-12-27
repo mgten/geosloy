@@ -10,12 +10,13 @@ export default defineConfig({
     transformIndexHtml: {
       order: 'pre',
       handler(html) {
-        return html.replace('<script src="app.js" defer>', '<script type="module" src="./app.js">');
+        return html.replace(/<script src="((?:\.\.\/)?app\.js)" defer>/, '<script type="module" src="$1">');
       }
     }
   }],
   build: {
     outDir: 'dist',
+    rolldownOptions: { input: ['index.html', 'ru/index.html'] },
     assetsInlineLimit: 0,
     minify: true,
     cssMinify: true

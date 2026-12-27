@@ -4,6 +4,7 @@ const gallery = document.querySelector('.examples');
 const cards = gallery.querySelectorAll('article');
 const statusText = filters.querySelector('[role="status"]');
 const dialog = document.querySelector('dialog');
+const russian = document.documentElement.lang === 'ru';
 const storageKey = 'geosloy.region';
 
 // Validate locally without transmitting the input.
@@ -12,11 +13,11 @@ const feedbackStatus = feedback.querySelector('[role="status"]');
 feedback.addEventListener('input', event => {
   feedbackStatus.textContent = '';
   const field = event.target;
-  field.setCustomValidity(field.value && !field.value.trim() ? 'Enter some text.' : '');
+  field.setCustomValidity(field.value && !field.value.trim() ? (russian ? 'Введите текст.' : 'Enter some text.') : '');
 });
 feedback.addEventListener('submit', event => {
   event.preventDefault();
-  feedbackStatus.textContent = 'All fields are valid. No message was sent.';
+  feedbackStatus.textContent = russian ? 'Поля заполнены правильно. Сообщение не отправлено.' : 'All fields are valid. No message was sent.';
 });
 feedback.querySelector('button').disabled = false;
 
@@ -30,7 +31,7 @@ function showRegion(region) {
     card.hidden = region !== 'All' && card.dataset.region !== region;
     if (!card.hidden) count++;
   });
-  statusText.textContent = 'Showing ' + count + ' of ' + cards.length;
+  statusText.textContent = russian ? 'Показано ' + count + ' из ' + cards.length : 'Showing ' + count + ' of ' + cards.length;
 }
 
 // If storage is blocked, the filter still works until the next reload.
@@ -64,14 +65,14 @@ cards.forEach(card => {
   const title = card.querySelector('h3').textContent;
   const more = document.createElement('button');
   more.type = 'button';
-  more.textContent = 'Details';
-  more.setAttribute('aria-label', 'Details for ' + title);
+  more.textContent = russian ? 'Подробнее' : 'Details';
+  more.setAttribute('aria-label', more.textContent + ' — ' + title);
   more.setAttribute('aria-haspopup', 'dialog');
   card.append(more);
 
   more.addEventListener('click', () => {
     dialog.querySelector('h2').textContent = title;
-    dialog.querySelector('.location').textContent = card.dataset.region;
+    dialog.querySelector('.location').textContent = buttons.find(button => button.value === card.dataset.region).textContent;
     dialog.querySelector('.description').textContent = card.querySelector('.details').textContent;
     const image = card.querySelector('img');
     const preview = dialog.querySelector('img');

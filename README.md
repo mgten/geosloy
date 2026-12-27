@@ -1,5 +1,7 @@
 # Geosloy
 
+[Русский](README.ru.md)
+
 [Website](https://mgten.github.io/geosloy/)
 
 Course project on geological exploration in the Irkutsk Region. The well data are illustrative.
