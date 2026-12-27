@@ -26,10 +26,10 @@
       <circle cx="181" cy="187" r="6"/>
     </g>
     <g fill="#29463e" font-family="Arial,sans-serif" font-size="18">
-      <text x="73" y="65">Братск</text>
-      <text x="146" y="148">Ангарск</text>
-      <text x="169" y="198" text-anchor="end">Иркутск</text>
-      <text x="306" y="185" fill="#215f77">Байкал</text>
+      <text x="73" y="65">Bratsk</text>
+      <text x="146" y="148">Angarsk</text>
+      <text x="169" y="198" text-anchor="end">Irkutsk</text>
+      <text x="306" y="185" fill="#215f77">Baikal</text>
     </g>
   </g>
 </svg>

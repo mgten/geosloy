@@ -2,8 +2,8 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   base: './',
-  // В исходном HTML обычный defer позволяет открывать сайт без сервера.
-  // Во время сборки Vite обрабатывает тот же файл как модуль.
+  // A deferred script lets the source page run without a server.
+  // During the build, Vite processes the script as a module.
   plugins: [{
     name: 'bundle-local-script',
     apply: 'build',

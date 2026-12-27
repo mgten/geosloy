@@ -6,7 +6,7 @@ $page-width: 930px;
 $gap: 20px;
 $phone: 680px;
 
-// Одинаковое правило для вертикальных отступов всех разделов.
+// Consistent vertical spacing for each section.
 @mixin section-spacing($normal, $small) {
   padding: $normal 0;
   @media (max-width: $phone) { padding: $small 0; }
@@ -53,7 +53,7 @@ h2 { font-size: 23px; margin: 0 0 10px; }
 h3 { font-size: 17px; margin: 16px 0 3px; }
 p { margin: 0 0 8px; }
 
-// На узком экране карта переходит под заголовок.
+// Stack the map below the title on narrow screens.
 .hero {
 
   display: flex;
@@ -153,7 +153,7 @@ address { font-style: normal; }
   .region picture { width: 100%; }
 }
 
-/* Сначала одна колонка, затем две и три. Порядок совпадает с HTML. */
+/* One, two or three columns in document order. */
 .examples {
   display: grid;
   gap: $gap;
@@ -195,7 +195,7 @@ address { font-style: normal; }
   }
 }
 
-/* Фильтр проектов и окно с описанием. */
+/* Region filter and project dialog. */
 button { font: inherit; cursor: pointer; }
 .filters:not([hidden]) {
   display: flex;
@@ -216,7 +216,7 @@ button { font: inherit; cursor: pointer; }
   span { font-size: 14px; margin-left: auto; }
 }
 .examples {
-  // При фильтрации свободные места занимают оставшиеся карточки.
+  // Let the remaining articles fill the gaps.
   &.filtered {
     grid-template-areas: none;
     article { grid-area: auto; }

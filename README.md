@@ -1,23 +1,11 @@
-# Геослой
+# Geosloy
 
-Учебный портал о геологоразведке Иркутской области. На сайте есть интерактивная карта скважин, галерея проектов с фильтром по регионам и подробные описания. Выбор региона сохраняется в браузере.
+A student project on geological exploration in Siberia. Open index.html in a browser to run the source version. Keep the image folder beside it.
 
-## Запуск
+## Build and publish
 
-Для сборки нужны Node.js и npm. Проект проверен на Node.js 24.
+Use Node.js 24 and npm. Run npm ci, npm run build and npm run preview. For development, run npm run dev and npm run watch:css in separate terminals. To publish, run npm run pages and commit the source and docs together. GitHub Pages serves /docs on main.
 
-```sh
-npm ci
-npm run build
-npm run preview
-```
+## Data
 
-Команда сборки компилирует SCSS и создаёт статический сайт в папке dist. Для разработки используйте `npm run dev` и `npm run watch:css` в разных терминалах.
-
-## GitHub Pages
-
-Для обновления сайта выполните `npm run pages`, затем добавьте изменения исходников и папки docs в коммит и отправьте его в main. Источник GitHub Pages — папка /docs ветки main.
-
-## Данные
-
-Контур Иркутской области упрощён на основе [Natural Earth Admin 1](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/). Скважины, проекты и контакты приведены в учебных целях.
+The region outline is adapted from [Natural Earth Admin 1](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/). Well locations, depths and projects are illustrative. Map IDs and gallery numbers are independent.

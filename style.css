@@ -1,4 +1,3 @@
-@charset "UTF-8";
 body {
   max-width: 930px;
   margin: auto;
@@ -272,7 +271,7 @@ address {
     width: 100%;
   }
 }
-/* Сначала одна колонка, затем две и три. Порядок совпадает с HTML. */
+/* One, two or three columns in document order. */
 .examples {
   display: grid;
   gap: 20px;
@@ -334,7 +333,7 @@ address {
     grid-template-areas: "core water heat" "line wave gis";
   }
 }
-/* Фильтр проектов и окно с описанием. */
+/* Region filter and project dialog. */
 button {
   font: inherit;
   cursor: pointer;
