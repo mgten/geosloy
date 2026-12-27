@@ -119,7 +119,30 @@ p { margin: 0 0 8px; }
   }
 }
 
-.region picture { width: 40%; flex-shrink: 0; }
+.region {
+  align-items: flex-start;
+  gap: 32px;
+  > * { flex: 1; min-width: 0; width: 100%; }
+  h3 { margin: 0 0 6px; }
+  picture { display: block; margin: 14px 0 6px; }
+}
+#feedback {
+  label { display: block; margin: 10px 0 3px; }
+  input, textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 7px 9px;
+    font: inherit;
+    border: 1px solid #72807c;
+    border-radius: 3px;
+  }
+  textarea { resize: vertical; }
+  button { @include button($green, $dark-green); border: 0; margin-top: 12px; }
+  p { font-size: 15px; }
+  [role="status"]:not(:empty) { color: $dark-green; margin-top: 8px; }
+}
+:focus-visible { outline: 2px solid $dark-green; outline-offset: 3px; }
 .region img { width: 100%; height: auto; display: block; }
 
 address { font-style: normal; }

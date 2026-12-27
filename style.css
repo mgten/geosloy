@@ -185,9 +185,63 @@ p {
   border: 0;
 }
 
+.region {
+  align-items: flex-start;
+  gap: 32px;
+}
+.region > * {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+.region h3 {
+  margin: 0 0 6px;
+}
 .region picture {
-  width: 40%;
-  flex-shrink: 0;
+  display: block;
+  margin: 14px 0 6px;
+}
+
+#feedback label {
+  display: block;
+  margin: 10px 0 3px;
+}
+#feedback input, #feedback textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 7px 9px;
+  font: inherit;
+  border: 1px solid #72807c;
+  border-radius: 3px;
+}
+#feedback textarea {
+  resize: vertical;
+}
+#feedback button {
+  display: inline-block;
+  background: #185a50;
+  color: white;
+  padding: 9px 16px;
+  border-radius: 3px;
+  text-decoration: none;
+  border: 0;
+  margin-top: 12px;
+}
+#feedback button:hover, #feedback button:focus-visible {
+  background: #103f38;
+}
+#feedback p {
+  font-size: 15px;
+}
+#feedback [role=status]:not(:empty) {
+  color: #103f38;
+  margin-top: 8px;
+}
+
+:focus-visible {
+  outline: 2px solid #103f38;
+  outline-offset: 3px;
 }
 
 .region img {

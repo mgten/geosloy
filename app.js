@@ -6,6 +6,20 @@ const statusText = filters.querySelector('[role="status"]');
 const dialog = document.querySelector('dialog');
 const storageKey = 'geosloy.region';
 
+// Учебная форма проверяет поля только в браузере.
+const feedback = document.querySelector('#feedback');
+const feedbackStatus = feedback.querySelector('[role="status"]');
+feedback.addEventListener('input', event => {
+  feedbackStatus.textContent = '';
+  const field = event.target;
+  field.setCustomValidity(field.value && !field.value.trim() ? 'Введите текст.' : '');
+});
+feedback.addEventListener('submit', event => {
+  event.preventDefault();
+  feedbackStatus.textContent = 'Поля заполнены правильно. Сообщение не отправлено.';
+});
+feedback.querySelector('button').disabled = false;
+
 function showRegion(region) {
   let count = 0;
   buttons.forEach(button => {
