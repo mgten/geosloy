@@ -1,0 +1,228 @@
+$ink: #242d30;
+$green: #185a50;
+$dark-green: #103f38;
+$border: #cdd7d4;
+$page-width: 930px;
+$gap: 20px;
+$phone: 680px;
+
+// Одинаковое правило для вертикальных отступов всех разделов.
+@mixin section-spacing($normal, $small) {
+  padding: $normal 0;
+  @media (max-width: $phone) { padding: $small 0; }
+}
+
+@mixin button($color, $hover) {
+  display: inline-block;
+  background: $color;
+  color: white;
+  padding: 9px 16px;
+  border-radius: 3px;
+  text-decoration: none;
+
+  &:hover, &:focus-visible { background: $hover; }
+}
+
+body {
+  max-width: $page-width;
+  margin: auto;
+  padding: 0 $gap;
+  font: 16px/1.5 Arial, sans-serif;
+  color: $ink;
+}
+a {
+  color: $green;
+  &:hover { text-decoration: none; }
+}
+.skip {
+  position: absolute;
+  top: -60px;
+  &:focus { top: 0; background: white; z-index: 1; }
+}
+header, .brand, nav, .region {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $gap;
+}
+header, footer { @include section-spacing(18px, 14px); }
+.brand { gap: 8px; font-size: 21px; font-weight: bold; text-decoration: none; }
+section, footer { border-top: 1px solid $border; }
+section { @include section-spacing(24px, 18px); }
+h2 { font-size: 23px; margin: 0 0 10px; }
+h3 { font-size: 17px; margin: 16px 0 3px; }
+p { margin: 0 0 8px; }
+
+// На узком экране карта переходит под заголовок.
+.hero {
+
+  display: flex;
+  align-items: center;
+  gap: $gap;
+  @include section-spacing(32px, 20px);
+  > div { flex: 1; }
+  h1 { font-size: 32px; line-height: 1.2; margin: 0; }
+  .intro { margin: 14px 0; max-width: 510px; }
+  .button { @include button($green, $dark-green); }
+  @media (max-width: $phone) {
+    flex-direction: column;
+    h1 { font-size: 26px; }
+  }
+}
+
+#map {
+  position: relative;
+  margin: 0;
+  width: 44%;
+  max-width: 400px;
+  @media (max-width: $phone) { width: 100%; }
+  svg { display: block; width: 100%; background: #f5f8f6; }
+  svg > g:first-of-type text {
+    text-shadow: 1px 1px white, -1px -1px white, 1px -1px white, -1px 1px white;
+
+  }
+  figcaption { font-size: 14px; padding-top: 6px; }
+  #well-info:not([hidden]) + figcaption { display: none; }
+}
+
+.well {
+  cursor: pointer;
+  .marker {
+    fill: #a44020;
+    stroke: white;
+    stroke-width: 2;
+    transition: transform 160ms, fill 160ms;
+  }
+  text { font-size: 16px; font-weight: bold; text-anchor: middle; fill: white; }
+  &:hover, &:focus-visible, &[aria-expanded="true"] {
+    .marker { fill: $green; transform: scale(1.25); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .well .marker { transition: none; }
+}
+
+#well-info {
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid $green;
+  background: white;
+  font-size: 14px;
+
+  button {
+    float: right;
+    padding: 0 6px;
+    font-size: 22px;
+    background: white;
+    color: $green;
+    border: 0;
+  }
+}
+
+.region picture { width: 40%; flex-shrink: 0; }
+.region img { width: 100%; height: auto; display: block; }
+
+address { font-style: normal; }
+@media (max-width: $phone) {
+  body { padding: 0 14px; }
+  header, .region { flex-direction: column; gap: 14px; }
+  nav { width: 100%; gap: 4px; font-size: 14px; flex-wrap: wrap; }
+  .region picture { width: 100%; }
+}
+
+/* Сначала одна колонка, затем две и три. Порядок совпадает с HTML. */
+.examples {
+  display: grid;
+  gap: $gap;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "core"
+    "water"
+    "heat"
+    "line"
+    "wave"
+    "gis";
+}
+.core { grid-area: core; }
+.water { grid-area: water; }
+.heat { grid-area: heat; }
+.line { grid-area: line; }
+.wave { grid-area: wave; }
+.gis { grid-area: gis; }
+.examples article { display: flex; flex-direction: column; }
+.examples img { width: 100%; height: auto; }
+.examples h3 { margin: 10px 0 4px; }
+.examples p { margin: 0; }
+
+@media (min-width: 600px) {
+  .examples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "core water"
+      "heat line"
+      "wave gis";
+  }
+}
+@media (min-width: 960px) {
+  .examples {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "core water heat"
+      "line wave gis";
+  }
+}
+
+/* Фильтр проектов и окно с описанием. */
+button { font: inherit; cursor: pointer; }
+.filters:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+
+  button {
+    border: 1px solid $green;
+    border-radius: 3px;
+    background: white;
+    color: $green;
+    padding: 5px 12px;
+    &:hover { background: #edf3f1; }
+    &[aria-pressed="true"] { color: white; background: $green; }
+  }
+  span { font-size: 14px; margin-left: auto; }
+}
+.examples {
+  // При фильтрации свободные места занимают оставшиеся карточки.
+  &.filtered {
+    grid-template-areas: none;
+    article { grid-area: auto; }
+  }
+  article[hidden] { display: none; }
+  article { transition: opacity 180ms ease; }
+  &.updating article { opacity: 0.3; transition: none; }
+  button {
+    align-self: flex-start;
+    margin-top: auto;
+    border: none;
+    background: none;
+    color: $green;
+    padding: 8px 0;
+    text-decoration: underline;
+    &:hover { text-decoration: none; }
+  }
+}
+dialog {
+  width: min(420px, 82%);
+  padding: 20px;
+  border: 1px solid $border;
+  color: $ink;
+  &::backdrop { background: rgba(0, 0, 0, 0.45); }
+  h2 { margin: 0; }
+  .location { color: $green; }
+  img { width: 100%; height: auto; }
+  button { border: none; @include button($green, $dark-green); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .examples article { transition: none; }
+}

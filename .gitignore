@@ -1,0 +1,9 @@
+node_modules/
+dist/
+practice-*/
+*.zip
+*.pdf
+*.docx
+CHECKLIST.md
+section.svg
+.env*

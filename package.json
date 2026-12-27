@@ -1,0 +1,17 @@
+{
+  "name": "geosloy",
+  "private": true,
+  "scripts": {
+    "build:css": "sass --no-source-map style.scss style.css",
+    "watch:css": "sass --watch --no-source-map style.scss:style.css",
+    "dev": "vite",
+    "preview": "vite preview",
+    "build": "sass --no-source-map style.scss style.css && vite build",
+    "pages": "sass --no-source-map style.scss style.css && vite build --outDir docs"
+  },
+  "devDependencies": {
+    "sass": "1.89.2",
+    "vite": "^8.4.6"
+  },
+  "type": "module"
+}

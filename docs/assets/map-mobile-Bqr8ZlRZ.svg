@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200" viewBox="0 0 600 200">
+  <rect width="100%" height="100%" fill="#f1f5ee"/>
+  <g fill="none" stroke="#d7e2cd" stroke-width="1.5">
+    <path d="M-100 -10 q-54 70 16 93 t26 85 t0 100"/>
+    <path d="M-52 -10 q-54 70 16 93 t26 85 t0 100"/>
+    <path d="M-4 -10 q-54 70 16 93 t26 85 t0 100"/>
+    <path d="M44 -10 q-54 70 16 93 t26 85 t0 100"/>
+    <path d="M92 -10 q-54 70 16 93 t26 85 t0 100"/>
+    <path d="M140 -10 q-54 70 16 93 t26 85 t0 100"/>
+    <path d="M188 -10 q-54 70 16 93 t26 85 t0 100"/>
+    <path d="M236 -10 q-54 70 16 93 t26 85 t0 100"/>
+    <path d="M284 -10 q-54 70 16 93 t26 85 t0 100"/>
+    <path d="M332 -10 q-54 70 16 93 t26 85 t0 100"/>
+    <path d="M380 -10 q-54 70 16 93 t26 85 t0 100"/>
+    <path d="M428 -10 q-54 70 16 93 t26 85 t0 100"/>
+    <path d="M476 -10 q-54 70 16 93 t26 85 t0 100"/>
+    <path d="M524 -10 q-54 70 16 93 t26 85 t0 100"/>
+    <path d="M572 -10 q-54 70 16 93 t26 85 t0 100"/>
+  </g>
+  <g transform="translate(90 -31)">
+    <path fill="#94cbd9" stroke="#689fac" d="M162 213 Q231 192 267 127 T365 31 C323 81 334 126 282 169 Q224 217 162 213Z"/>
+    <path fill="none" stroke="#77b5c7" stroke-width="5" d="M205 198 Q154 180 134 147 T85 108 Q42 95 60 59 T13 25 L-110 11"/>
+    <g fill="#a54627" stroke="white" stroke-width="2">
+      <circle cx="60" cy="59" r="6"/>
+      <circle cx="134" cy="147" r="6"/>
+      <circle cx="181" cy="187" r="6"/>
+    </g>
+    <g fill="#29463e" font-family="Arial,sans-serif" font-size="23">
+      <text x="73" y="65">Братск</text>
+      <text x="146" y="148">Ангарск</text>
+      <text x="169" y="198" text-anchor="end">Иркутск</text>
+      <text x="306" y="185" fill="#215f77">Байкал</text>
+    </g>
+  </g>
+</svg>

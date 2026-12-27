@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 130">
+<rect width="300" height="130" fill="#edf3f1"/>
+<path d="M0 42H300V130H0Z" fill="#ceb18d"/>
+<path d="M0 91Q130 124 300 88V130H0Z" fill="#92745c"/>
+<path d="M0 27h50l34 25H0Z" fill="#74afba"/>
+<path d="M90 42L109 105L128 42" fill="none" stroke="#8e4226" stroke-width="1.6"/>
+<path d="M128 32v14" fill="none" stroke="#254b47" stroke-width="6"/>
+<path d="M90 42L126 105L162 42" fill="none" stroke="#8e4226" stroke-width="1.6"/>
+<path d="M162 32v14" fill="none" stroke="#254b47" stroke-width="6"/>
+<path d="M90 42L143 105L196 42" fill="none" stroke="#8e4226" stroke-width="1.6"/>
+<path d="M196 32v14" fill="none" stroke="#254b47" stroke-width="6"/>
+<path d="M90 42L160 105L230 42" fill="none" stroke="#8e4226" stroke-width="1.6"/>
+<path d="M230 32v14" fill="none" stroke="#254b47" stroke-width="6"/>
+<path d="M90 42L177 105L264 42" fill="none" stroke="#8e4226" stroke-width="1.6"/>
+<path d="M264 32v14" fill="none" stroke="#254b47" stroke-width="6"/>
+<circle cx="90" cy="38" r="6" fill="#ad522b"/>
+</svg>
